@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { saveReportToHistory } from './mockAiService';
+import { saveReportToHistory } from './scanHistory';
 
 const API_BASE = import.meta.env.VITE_BACKEND_URL || import.meta.env.VITE_API_URL || 'http://localhost:5000';
 const BACKEND_URL = `${API_BASE.replace(/\/$/, '')}/api/verify`;

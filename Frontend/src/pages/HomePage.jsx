@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, Sparkles, Check, ArrowRight, BookOpen, Layers, Search, FileText, Users, Lock, CheckCircle2 } from 'lucide-react';
+import { Check, ArrowRight, BookOpen, Search, FileText, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export default function HomePage() {
   return (
@@ -11,15 +11,15 @@ export default function HomePage() {
         
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold">
           <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
-          Next-Gen Job Seeker Protection
+          Scam checker for job seekers
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
-          Enterprise-Grade Career Security
+          Check a job offer before you trust it
         </h1>
 
         <p className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-          Protecting job seekers from fraudulent offers, phishing recruiters, and malicious employment schemes with real-time verification and AI intelligence.
+          Paste a message, link, screenshot or PDF. ScamShield looks for the warning signs scammers leave behind and tells you what it found.
         </p>
 
         {/* CTA Buttons */}
@@ -41,7 +41,7 @@ export default function HomePage() {
         {/* Trust Badges */}
         <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500 font-medium">
           <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-600" /> No Account Needed</span>
-          <span>✦ Instant Sub-Second Triage</span>
+          <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-600" /> Text, links, images and PDFs</span>
         </div>
 
       </section>
@@ -49,12 +49,12 @@ export default function HomePage() {
       {/* Enterprise Defense Section */}
       <section className="max-w-6xl mx-auto px-4">
         <div className="text-center max-w-xl mx-auto mb-10 space-y-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">Enterprise Defense</span>
+          <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">What it checks</span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            Built to dismantle modern recruitment fraud
+            Two checks on everything you paste
           </h2>
           <p className="text-xs sm:text-sm text-slate-600">
-            Scammers pray on career transitions using high-touch impersonation. Our multi-layered telemetry strips away malicious cover.
+            An AI model reads the content, and a separate set of fixed rules looks for known scam patterns.
           </p>
         </div>
 
@@ -64,14 +64,14 @@ export default function HomePage() {
             <div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
               <Search className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900">Real-time detection</h3>
+            <h3 className="text-lg font-bold text-slate-900">Messages and links</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Instantly cross-references incoming job postings, recruiter identities, and domain authenticity against live threat databases before you respond.
+              Checks job offers, emails and chat messages for the ways scammers usually ask for money, passwords or personal details.
             </p>
             <ul className="space-y-1.5 text-xs text-slate-600 font-medium pt-2 border-t border-slate-100">
-              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Live domain validation</li>
-              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Instant risk score calculation</li>
-              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Recruiter reputation lookup</li>
+              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Lookalike and shortened links</li>
+              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Requests for fees or deposits</li>
+              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Requests for OTPs, IDs or bank details</li>
             </ul>
           </div>
 
@@ -79,92 +79,69 @@ export default function HomePage() {
             <div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
               <FileText className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900">Document Analysis</h3>
+            <h3 className="text-lg font-bold text-slate-900">Screenshots and PDFs</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Deep structural analysis of offer letters, employment contracts, and onboarding paperwork to detect forged signatures, counterfeit checks, and suspicious clauses.
+              Reads the text in offer letters, contracts and chat screenshots, then applies the same checks to it.
             </p>
             <ul className="space-y-1.5 text-xs text-slate-600 font-medium pt-2 border-t border-slate-100">
-              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Offer letter integrity auditing</li>
-              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Counterfeit equipment check detection</li>
-              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Contract anomaly & clause flags</li>
+              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> PDF, PNG, JPG and WEBP files</li>
+              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Fake cheque and equipment scams</li>
+              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Files up to 10 MB</li>
             </ul>
           </div>
 
           <div className="ent-card p-6 space-y-4">
             <div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-              <Users className="w-5 h-5" />
+              <ShieldCheck className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900">Community led</h3>
+            <h3 className="text-lg font-bold text-slate-900">Clear reasons</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Powered by a shared intelligence network of university career centers and candidate reports that flag emerging recruiter impersonation campaigns.
+              Shows the exact words that caused each warning, so you can judge the result yourself.
             </p>
             <ul className="space-y-1.5 text-xs text-slate-600 font-medium pt-2 border-t border-slate-100">
-              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Crowdsourced threat telemetry</li>
-              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Career center campus sync</li>
-              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Verified alert bulletins</li>
+              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Quotes from the message</li>
+              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Suggested next steps</li>
+              <li className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Says so when it cannot tell</li>
             </ul>
           </div>
 
         </div>
       </section>
 
-      {/* Stats Counter Strip */}
-      <section className="max-w-6xl mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center py-8 border-y border-slate-200">
-          <div className="space-y-1">
-            <p className="text-4xl font-extrabold text-slate-900">99.4%</p>
-            <p className="text-xs font-bold text-slate-900 uppercase">Fraud Identification Rate</p>
-            <p className="text-xs text-slate-500">Continuous benchmarking against emerging spoofed employment vectors.</p>
-          </div>
-
-          <div className="space-y-1 md:border-l border-slate-200">
-            <p className="text-4xl font-extrabold text-slate-900">45,000+</p>
-            <p className="text-xs font-bold text-slate-900 uppercase">Offers Verified</p>
-            <p className="text-xs text-slate-500">Cross-analyzed with official corporate registries and HR records.</p>
-          </div>
-
-          <div className="space-y-1 md:border-l border-slate-200">
-            <p className="text-4xl font-extrabold text-blue-600">$12M+</p>
-            <p className="text-xs font-bold text-slate-900 uppercase">Losses Prevented</p>
-            <p className="text-xs text-slate-500">Prevented fake check fees, identity compromise, and ransom loss.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Triangulated Verification Process */}
+      {/* How it works */}
       <section className="max-w-6xl mx-auto px-4">
         <div className="text-center max-w-xl mx-auto mb-10 space-y-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">Triangulated Verification</span>
+          <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">How it works</span>
           <h2 className="text-2xl font-extrabold text-slate-900">
-            How ScamShield protects your candidate profile
+            From message to verdict in three steps
           </h2>
           <p className="text-xs text-slate-600">
-            Behind every scanned offer sits an ensemble of automated verification primitives checking authentic registrar footprints.
+            Any warning sign rules out a clean result.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="ent-card p-6 space-y-2">
             <span className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 font-extrabold text-xs flex items-center justify-center">1</span>
-            <h4 className="text-sm font-bold text-slate-900">Domain Age & DNS</h4>
+            <h4 className="text-sm font-bold text-slate-900">Paste or upload</h4>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Checks if recruiter email domains were registered 48 hours ago or spoof a legitimate Fortune 500 employer brand.
+              Add the message, link or file you are unsure about. Remove your own ID and bank details first.
             </p>
           </div>
 
           <div className="ent-card p-6 space-y-2">
             <span className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 font-extrabold text-xs flex items-center justify-center">2</span>
-            <h4 className="text-sm font-bold text-slate-900">Identity Signature</h4>
+            <h4 className="text-sm font-bold text-slate-900">Two separate checks</h4>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Matches interviewer identities against enterprise directory public keys and verified talent acquisition rosters.
+              The AI and the fixed rules each look for warning signs, so a scam has to get past both.
             </p>
           </div>
 
           <div className="ent-card p-6 space-y-2">
             <span className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 font-extrabold text-xs flex items-center justify-center">3</span>
-            <h4 className="text-sm font-bold text-slate-900">Document Forensic</h4>
+            <h4 className="text-sm font-bold text-slate-900">Read the result</h4>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Scans offer attachments for metadata alterations, suspicious PDF producers, and malicious embedded links.
+              See the verdict, the reasons for it and what to do next.
             </p>
           </div>
         </div>
@@ -174,11 +151,11 @@ export default function HomePage() {
       <section className="max-w-4xl mx-auto px-4">
         <div className="ent-card p-10 text-center space-y-4 bg-gradient-to-b from-white to-slate-50 border border-slate-200">
           <span className="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold uppercase tracking-wider">
-            Active Candidate Defense
+            Before you reply
           </span>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Safeguard your career journey today</h3>
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Not sure about an offer?</h3>
           <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
-            Never second-guess an interview invitation or employment offer again. Instant, verified peace of mind for every career step.
+            Scan it first. No tool catches every scam, so always confirm with the company through its official website.
           </p>
 
           <div className="pt-2 flex justify-center gap-3">

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { UploadCloud, FileText, Loader2, X, AlertCircle, Shield, Clipboard, Check, Link as LinkIcon } from 'lucide-react';
-import { PRESET_SAMPLES } from '../services/mockAiService';
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const ACCEPTED_TYPES = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
