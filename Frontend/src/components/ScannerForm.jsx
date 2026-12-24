@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
-import { UploadCloud, FileText, Loader2, X, AlertCircle, Shield, Clipboard, Check, Lock, Link as LinkIcon } from 'lucide-react';
+import { UploadCloud, FileText, Loader2, X, AlertCircle, Shield, Clipboard, Check, Link as LinkIcon } from 'lucide-react';
 import { PRESET_SAMPLES } from '../services/mockAiService';
+
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const ACCEPTED_TYPES = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
 
 export default function ScannerForm({ onScanSubmit, isLoading }) {
   const [activeTab, setActiveTab] = useState('text'); // 'text' | 'file' | 'url'
@@ -8,10 +11,23 @@ export default function ScannerForm({ onScanSubmit, isLoading }) {
   const [jobUrl, setJobUrl] = useState('');
   const [file, setFile] = useState(null);
   const [recruiterDomain, setRecruiterDomain] = useState('');
-  const [engineScope, setEngineScope] = useState('ALL_HEURISTICS');
   const [dragActive, setDragActive] = useState(false);
   const [validationError, setValidationError] = useState('');
   const [pastedMsg, setPastedMsg] = useState(false);
+
+  // Quick feedback only; the server enforces the same rules
+  const selectFile = (selected) => {
+    if (!ACCEPTED_TYPES.includes(selected.type)) {
+      setValidationError('Unsupported file. Please upload a PDF, PNG, JPG or WEBP.');
+      return;
+    }
+    if (selected.size > MAX_FILE_BYTES) {
+      setValidationError('This file is too large. The maximum size is 10 MB.');
+      return;
+    }
+    setFile(selected);
+    setValidationError('');
+  };
 
   const handleDrag = (e) => {
     e.preventDefault();
@@ -28,15 +44,13 @@ export default function ScannerForm({ onScanSubmit, isLoading }) {
     e.stopPropagation();
     setDragActive(false);
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-      setFile(e.dataTransfer.files[0]);
-      setValidationError('');
+      selectFile(e.dataTransfer.files[0]);
     }
   };
 
   const handleFileChange = (e) => {
     if (e.target.files && e.target.files[0]) {
-      setFile(e.target.files[0]);
-      setValidationError('');
+      selectFile(e.target.files[0]);
     }
   };
 
@@ -78,7 +92,7 @@ export default function ScannerForm({ onScanSubmit, isLoading }) {
     setValidationError('');
     
     const finalContent = activeTab === 'url' ? `Job Posting URL: ${jobUrl}` : text;
-    onScanSubmit({ textContent: finalContent, file, recruiterDomain, engineScope });
+    onScanSubmit({ textContent: finalContent, file, recruiterDomain: recruiterDomain.trim() });
   };
 
   return (
@@ -128,8 +142,8 @@ export default function ScannerForm({ onScanSubmit, isLoading }) {
         </div>
 
         <div className="flex items-center gap-1.5 text-xs text-slate-500 font-semibold">
-          <Lock className="w-3.5 h-3.5 text-emerald-600" />
-          Client-side PII Masking: <span className="text-emerald-700 font-bold">Active</span>
+          <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
+          Remove ID, bank and contact details before scanning
         </div>
       </div>
 
@@ -152,6 +166,7 @@ export default function ScannerForm({ onScanSubmit, isLoading }) {
 
             <textarea
               value={text}
+              maxLength={25000}
               onChange={(e) => {
                 setText(e.target.value);
                 if (validationError) setValidationError('');
@@ -174,7 +189,7 @@ export default function ScannerForm({ onScanSubmit, isLoading }) {
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs font-bold text-slate-700">
               <label>Supplementary Contract / PDF Artifact</label>
-              <span className="text-slate-400 font-normal">Optional (Max 25MB)</span>
+              <span className="text-slate-400 font-normal">Optional (Max 10MB)</span>
             </div>
 
             {file ? (
@@ -204,7 +219,7 @@ export default function ScannerForm({ onScanSubmit, isLoading }) {
                 <input
                   type="file"
                   onChange={handleFileChange}
-                  accept="image/*,application/pdf"
+                  accept={ACCEPTED_TYPES.join(',')}
                   className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                 />
                 <UploadCloud className="w-8 h-8 text-blue-600 mb-2" />
@@ -212,7 +227,7 @@ export default function ScannerForm({ onScanSubmit, isLoading }) {
                   <span className="text-blue-600">Drop offer letters or contracts here</span>, or browse local files
                 </p>
                 <p className="text-[11px] text-slate-400 mt-0.5">
-                  Supported formats: PDF, DOCX, PNG, JPG (OCR extracts embedded headers & digital signatures)
+                  Supported formats: PDF, PNG, JPG, WEBP
                 </p>
               </div>
             )}
@@ -225,7 +240,7 @@ export default function ScannerForm({ onScanSubmit, isLoading }) {
         <div className="space-y-3 py-2">
           <div className="flex items-center justify-between text-xs font-bold text-slate-700">
             <label>Primary Employment Contract or Offer Letter PDF/Image <span className="text-red-500">*</span></label>
-            <span className="text-slate-400 font-normal">Max 25MB</span>
+            <span className="text-slate-400 font-normal">Max 10MB</span>
           </div>
 
           {file ? (
@@ -258,7 +273,7 @@ export default function ScannerForm({ onScanSubmit, isLoading }) {
               <input
                 type="file"
                 onChange={handleFileChange}
-                accept="image/*,application/pdf"
+                accept={ACCEPTED_TYPES.join(',')}
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
               />
               <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
@@ -268,7 +283,7 @@ export default function ScannerForm({ onScanSubmit, isLoading }) {
                 <span className="text-blue-600">Click or Drag & Drop</span> your offer letter PDF or screenshot
               </p>
               <p className="text-xs text-slate-400 mt-1">
-                Full cryptographic OCR scan, signature verification, and clause anomaly check
+                Supported formats: PDF, PNG, JPG, WEBP
               </p>
             </div>
           )}
@@ -305,35 +320,23 @@ export default function ScannerForm({ onScanSubmit, isLoading }) {
             </button>
           </div>
           <p className="text-[11px] text-slate-500">
-            Our AI crawler fetches the domain WHOIS record, MX mail alignment, and posting content for automated risk scoring.
+            Only the text of the link is checked. We do not open the page, so paste the job description for a fuller check.
           </p>
         </div>
       )}
 
-      {/* Recruiter Domain + Verification Scope Controls */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+      {/* Recruiter Domain */}
+      <div className="pt-2 border-t border-slate-100">
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-slate-700 block">Recruiter Domain or Email Header (Optional)</label>
+          <label className="text-xs font-bold text-slate-700 block">Recruiter Domain or Email Address (Optional)</label>
           <input
             type="text"
             value={recruiterDomain}
+            maxLength={200}
             onChange={(e) => setRecruiterDomain(e.target.value)}
             placeholder="e.g. hr@canonical-careers-secure.org"
             className="w-full ent-input px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none"
           />
-        </div>
-
-        <div className="space-y-1.5">
-          <label className="text-xs font-bold text-slate-700 block">Verification Depth & Engine Scope</label>
-          <select
-            value={engineScope}
-            onChange={(e) => setEngineScope(e.target.value)}
-            className="w-full ent-input px-3 py-2 text-xs text-slate-900 focus:outline-none font-semibold bg-white cursor-pointer"
-          >
-            <option value="ALL_HEURISTICS">Deep Domain & Payroll Fraud Telemetry (ALL HEURISTICS)</option>
-            <option value="FAST_TRIAGE">Fast Sub-Second Triage</option>
-            <option value="LEGAL_CLAUSE">Legal Clause & Contract Anomaly</option>
-          </select>
         </div>
       </div>
 
@@ -358,7 +361,7 @@ export default function ScannerForm({ onScanSubmit, isLoading }) {
 
       <p className="text-[11px] text-slate-400 text-center flex items-center justify-center gap-1">
         <Shield className="w-3 h-3 text-emerald-600" />
-        SOC 2 Type II certified. Zero-knowledge submission — raw documents and personal identifiers are scrubbed prior to model inference.
+        Your text and files are sent to Google Gemini as submitted. We do not store the originals; the resulting report is kept for 30 days.
       </p>
 
     </form>

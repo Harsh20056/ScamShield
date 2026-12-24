@@ -10,7 +10,8 @@ export default function ResultDashboard({ report }) {
   const handleCopySummary = () => {
     const textToCopy = `ScamShield AI Inspection Report
 Entity: ${report.companyClaimed}
-Verdict: ${report.verdict} (Score: ${report.riskScore}/100)
+Verdict: ${report.verdict} (Score: ${report.riskScore ?? 'none'}${report.riskScore === null ? '' : '/100'})
+Reason: ${report.reason || ''}
 Summary: ${report.summary}
 Red Flags: ${report.redFlags.join('; ')}
 Green Flags: ${report.greenFlags.join('; ')}`;
@@ -57,7 +58,12 @@ Green Flags: ${report.greenFlags.join('; ')}`;
         </div>
 
         <div className="md:col-span-2 space-y-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Executive Threat Analysis</span>
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">What we found</span>
+          {report.reason && (
+            <p className="text-base text-slate-900 leading-relaxed font-bold">
+              {report.reason}
+            </p>
+          )}
           <p className="text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200 font-medium">
             {report.summary}
           </p>
@@ -71,7 +77,7 @@ Green Flags: ${report.greenFlags.join('; ')}`;
         <div className="p-5 rounded-xl bg-red-50/70 border border-red-200 space-y-3">
           <div className="flex items-center gap-2 text-red-800 font-bold text-sm">
             <AlertTriangle className="w-4 h-4 text-red-600" />
-            Critical Red Flags ({report.redFlags?.length || 0})
+            Warning signs ({report.redFlags?.length || 0})
           </div>
           {report.redFlags?.length > 0 ? (
             <ul className="space-y-2 text-xs text-red-900">
@@ -83,7 +89,7 @@ Green Flags: ${report.greenFlags.join('; ')}`;
               ))}
             </ul>
           ) : (
-            <p className="text-xs text-slate-500 italic">No critical red flags detected.</p>
+            <p className="text-xs text-slate-500 italic">No warning signs found.</p>
           )}
         </div>
 
@@ -91,7 +97,7 @@ Green Flags: ${report.greenFlags.join('; ')}`;
         <div className="p-5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-3">
           <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            Verified Positive Signals ({report.greenFlags?.length || 0})
+            Positive signs in the text ({report.greenFlags?.length || 0})
           </div>
           {report.greenFlags?.length > 0 ? (
             <ul className="space-y-2 text-xs text-emerald-900">
@@ -103,7 +109,7 @@ Green Flags: ${report.greenFlags.join('; ')}`;
               ))}
             </ul>
           ) : (
-            <p className="text-xs text-slate-500 italic">No green flags verified.</p>
+            <p className="text-xs text-slate-500 italic">No positive signs confirmed.</p>
           )}
         </div>
 

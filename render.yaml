@@ -10,5 +10,9 @@ services:
         sync: false
       - key: GEMINI_API_KEY
         sync: false
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        value: https://vexite-hack-innovate-scam-shield.vercel.app
       - key: PORT
         value: 5000

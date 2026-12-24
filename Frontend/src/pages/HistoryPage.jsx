@@ -136,7 +136,7 @@ export default function HistoryPage() {
             Scan History
           </h1>
           <p className="text-xs text-slate-600 max-w-2xl">
-            Audit trail of analyzed communications, executive job postings, and encrypted offer documents across enterprise threat sessions.
+            Audit trail of analyzed communications, executive job postings, and offer documents across enterprise threat sessions.
           </p>
         </div>
 
@@ -346,26 +346,9 @@ export default function HistoryPage() {
 
       </div>
 
-      {/* Bottom 3 Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+      {/* Bottom 2 Summary Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
         
-        <div className="ent-card p-5 space-y-3">
-          <div className="flex items-center gap-2 text-slate-900 font-bold text-xs">
-            <Lock className="w-4 h-4 text-blue-600" />
-            Ledger Integrity
-          </div>
-          <p className="text-xs text-slate-500 leading-relaxed">
-            All 48 verifications are immutably signed using zero-knowledge hash commitments registered in the ScamShield AI Trust Cluster.
-          </p>
-          <div className="p-2.5 rounded bg-slate-900 text-slate-200 font-mono text-[10px] break-all">
-            root_hash: 0x8f2a4c9b1e70d42fa88390b14c3327d549aef90214
-          </div>
-          <div className="flex items-center justify-between text-[11px] text-slate-500 font-semibold pt-1">
-            <span>SHA-256 Merkle Verification</span>
-            <span className="text-emerald-600 flex items-center gap-1 font-bold">● Synced</span>
-          </div>
-        </div>
-
         <div className="ent-card p-5 space-y-3">
           <div className="flex items-center gap-2 text-slate-900 font-bold text-xs">
             <Cpu className="w-4 h-4 text-blue-600" />

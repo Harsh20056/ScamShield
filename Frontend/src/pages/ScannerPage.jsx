@@ -13,12 +13,13 @@ export default function ScannerPage() {
   const handleScanSubmit = async (payload) => {
     setIsLoading(true);
     setErrorMsg(null);
+    setReport(null); // never leave an old verdict next to a new error
     try {
       const res = await verifyJobOffer(payload);
       setReport(res);
     } catch (err) {
       console.error(err);
-      setErrorMsg('Failed to execute AI Fraud Analysis. Please check network connection.');
+      setErrorMsg(err.message);
     } finally {
       setIsLoading(false);
     }
@@ -57,7 +58,7 @@ export default function ScannerPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">
-            Diagnostic Suite • Zero-Knowledge Telemetry
+            Diagnostic Suite
           </span>
           <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
             AI Fraud Scanner

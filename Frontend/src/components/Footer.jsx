@@ -21,14 +21,6 @@ export default function Footer() {
               High-assurance identity intelligence, automated fraud detection, and candidate integrity verification for mission-critical workforce platforms.
             </p>
 
-            <div className="flex items-center gap-2 pt-1">
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> SOC 2 Type II Certified
-              </span>
-              <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700">
-                ISO 27001 Compliant
-              </span>
-            </div>
           </div>
 
           {/* Platform */}
@@ -72,7 +64,6 @@ export default function Footer() {
           <div className="flex items-center gap-4">
             <a href="#security" className="hover:text-slate-900">Security Policy</a>
             <a href="#terms" className="hover:text-slate-900">Terms of Service</a>
-            <a href="#privacy-shield" className="hover:text-slate-900">Privacy Shield</a>
           </div>
         </div>
       </div>

@@ -1,9 +1,12 @@
 import React from 'react';
-import { ShieldCheck, AlertTriangle, ShieldAlert } from 'lucide-react';
+import { ShieldCheck, AlertTriangle, ShieldAlert, HelpCircle } from 'lucide-react';
 
-export default function RiskMeter({ score = 0, verdict = 'SAFE' }) {
-  const isSafe = verdict === 'SAFE' || verdict === 'Genuine / Clean' || score < 35;
-  const isSuspicious = verdict === 'SUSPICIOUS' || (score >= 35 && score < 70);
+export default function RiskMeter({ score, verdict }) {
+  // Follow the server's verdict; never work out a different one from the score
+  const isHighRisk = verdict === 'HIGH_RISK_SCAM';
+  const isSafe = verdict === 'SAFE';
+  const isSuspicious = verdict === 'SUSPICIOUS';
+  const hasScore = typeof score === 'number';
 
   const theme = isSafe
     ? {
@@ -12,7 +15,7 @@ export default function RiskMeter({ score = 0, verdict = 'SAFE' }) {
         borderColor: 'border-emerald-200',
         textColor: 'text-emerald-700',
         badge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
-        label: 'GENUINE / CLEAN',
+        label: 'NO WARNING SIGNS',
         Icon: ShieldCheck
       }
     : isSuspicious
@@ -25,7 +28,8 @@ export default function RiskMeter({ score = 0, verdict = 'SAFE' }) {
         label: 'SUSPICIOUS',
         Icon: AlertTriangle
       }
-    : {
+    : isHighRisk
+    ? {
         color: '#ef4444',
         bgColor: 'bg-red-50',
         borderColor: 'border-red-200',
@@ -33,10 +37,19 @@ export default function RiskMeter({ score = 0, verdict = 'SAFE' }) {
         badge: 'bg-red-100 text-red-800 border-red-300',
         label: 'SCAM / HIGH RISK',
         Icon: ShieldAlert
+      }
+    : {
+        color: '#94a3b8',
+        bgColor: 'bg-slate-50',
+        borderColor: 'border-slate-200',
+        textColor: 'text-slate-700',
+        badge: 'bg-slate-100 text-slate-800 border-slate-300',
+        label: 'NOT ENOUGH INFORMATION',
+        Icon: HelpCircle
       };
 
   const IconComponent = theme.Icon;
-  const strokeDashoffset = 283 - (283 * Math.min(score, 100)) / 100;
+  const strokeDashoffset = 283 - (283 * Math.min(hasScore ? score : 0, 100)) / 100;
 
   return (
     <div className={`relative flex flex-col items-center justify-center p-6 rounded-xl ${theme.bgColor} border ${theme.borderColor}`}>
@@ -66,7 +79,7 @@ export default function RiskMeter({ score = 0, verdict = 'SAFE' }) {
 
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-2xl font-extrabold text-slate-900 tracking-tight">
-            {String(score).padStart(2, '0')}
+            {hasScore ? String(score).padStart(2, '0') : '–'}
           </span>
           <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
             /100

@@ -20,7 +20,7 @@ ScamShield AI is an intelligent internship and job scam detection platform. Buil
 
 ### Prerequisites
 
-- Node.js (v18 or higher recommended)
+- Node.js (v20.19 or higher)
 - MongoDB
 - Google Gemini API Key
 

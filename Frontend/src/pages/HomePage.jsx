@@ -40,9 +40,8 @@ export default function HomePage() {
 
         {/* Trust Badges */}
         <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500 font-medium">
-          <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-600" /> Zero Knowledge Privacy</span>
+          <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-600" /> No Account Needed</span>
           <span>✦ Instant Sub-Second Triage</span>
-          <span>✦ SOC 2 Type II Certified</span>
         </div>
 
       </section>

@@ -125,7 +125,7 @@ export default function GuidePage() {
         <div className="space-y-1 text-left">
           <h3 className="text-lg font-bold text-slate-900">Have a Suspicious Job Offer Right Now?</h3>
           <p className="text-xs text-slate-600 max-w-lg">
-            Submit recruiter email headers, offer letter PDFs, or interview transcripts into our neural verification scanner to detect cryptographic tampering and check scams in seconds.
+            Submit recruiter email headers, offer letter PDFs, or interview transcripts into our AI scanner to check for common scam signs.
           </p>
         </div>
 
