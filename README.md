@@ -227,4 +227,4 @@ Designed and built solo by [Harsh20056](https://github.com/Harsh20056) for a hac
 
 ## License
 
-MIT
+[MIT](LICENSE)

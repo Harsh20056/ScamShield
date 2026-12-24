@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Shield, User, Menu, X, ArrowRight } from 'lucide-react';
+import { Shield, Menu, X } from 'lucide-react';
 
 export default function Navbar() {
   const location = useLocation();
@@ -52,20 +52,12 @@ export default function Navbar() {
 
         {/* Right Actions */}
         <div className="hidden md:flex items-center gap-4">
-          <button type="button" className="text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
-            Sign In
-          </button>
-          
           <Link
             to="/scan"
             className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition-colors"
           >
             Go to AI Scanner
           </Link>
-
-          <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs cursor-pointer shadow-xs">
-            <User className="w-4 h-4" />
-          </div>
         </div>
 
         {/* Mobile Toggle */}
